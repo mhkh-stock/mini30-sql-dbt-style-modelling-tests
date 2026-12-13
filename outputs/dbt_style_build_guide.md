@@ -25,15 +25,15 @@ python3 src/checks.py          # independent verification
 
 ## What batch 2 proved
 
-- 95 new Jan-2026 orders inserted, 8 new customers inserted;
-- 3 corrected December orders replaced in place;
+- 95 new orders inserted, 8 new customers inserted;
+- 3 corrected earlier orders replaced in place;
 - 5 exact duplicate re-sends absorbed with no double-count;
-- revenue moved by PKR 3,601,968;
+- revenue moved by PKR 3,605,736;
 - re-running the identical merge changed nothing (idempotent), and a full-refresh rebuild reconciles to the incremental result rupee-for-rupee.
 
 ## Test outcome (honest)
 
-38 pass / 1 warn / 1 fail of 40. The warn is the unapproved WhatsApp channel (accepted_values, severity=warn). The fail is real: 4 SAMPLE orders carry a 45% discount against a 30% policy cap (assert_discount_within_policy). Both are planted teaching cases, reported — never deleted to make the run green.
+68 pass / 1 warn / 1 fail of 70. The warn is the unapproved WhatsApp channel (accepted_values, severity=warn). The fail is real: SAMPLE orders carry a 45% discount against a 30% policy cap (assert_discount_within_policy). Both are planted teaching cases, reported — never deleted to make the run green.
 
 ## Monthly recognised revenue (PKR)
 
@@ -50,7 +50,7 @@ python3 src/checks.py          # independent verification
 | 2025-09 | 90 | 84 | 3,105,929 | 555,489 |
 | 2025-10 | 94 | 83 | 3,937,272 | 665,292 |
 | 2025-11 | 98 | 90 | 3,167,148 | 548,588 |
-| 2025-12 | 108 | 97 | 4,156,095 | 782,275 |
+| 2025-12 | 108 | 97 | 4,159,863 | 786,043 |
 | 2026-01 | 95 | 89 | 3,601,059 | 688,919 |
 
 ## Mapping to real dbt

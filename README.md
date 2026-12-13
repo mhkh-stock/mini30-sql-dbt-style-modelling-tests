@@ -35,10 +35,10 @@ lands every month — and prove it with tests instead of hope?"
 | After staging dedupe | 240 customers (6 duplicates removed) |
 | Batch 2 drop | 103 order rows = 95 new + 3 corrected + 5 duplicate re-sends; 8 new customers |
 | Final facts | 1,112 orders, 2,202 lines, 248 customers, 396-day date spine |
-| Recognised revenue (Completed only) | PKR 41,160,481 |
-| Margin | PKR 7,503,741 |
-| Batch-2 revenue delta | +PKR 3,601,968 (Jan 2026 PKR 3,601,059 + PKR 909 of corrections) |
-| Tests | 40 total: **38 pass / 1 warn / 1 fail** |
+| Recognised revenue (Completed only) | PKR 41,164,249 |
+| Margin | PKR 7,507,509 |
+| Batch-2 revenue delta | +PKR 3,605,736 (Jan 2026 PKR 3,601,059 + PKR 4,677 of corrections) |
+| Tests | 70 total: **68 pass / 1 warn / 1 fail** |
 | Idempotency | re-running the batch-2 merge: row counts and revenue unchanged |
 | Reconciliation | full-refresh rebuild == incremental result, rupee-for-rupee |
 
@@ -65,7 +65,7 @@ deleted to make the run green:
 | 7 | Unique + not_null tests | `lessons/07_unique_not_null_tests.sql` | 0 + 0 failing |
 | 8 | Accepted values, severity=warn | `lessons/08_accepted_values_warn.sql` | WhatsApp 11 orders |
 | 9 | Incremental merge (batch 2) | `lessons/09_incremental_merge_batch2.sql` | Jan 2026 slice |
-| 10 | Idempotency & reconciliation | `lessons/10_idempotency_and_reconciliation.sql` | 1,112 / PKR 41,160,481 x3 |
+| 10 | Idempotency & reconciliation | `lessons/10_idempotency_and_reconciliation.sql` | 1,112 / PKR 41,164,249 x3 |
 
 ## What is inside
 
@@ -75,22 +75,22 @@ deleted to make the run green:
 | `models/intermediate/int_order_lines*.sql` | The one place line money is defined |
 | `models/marts/dim_*.sql`, `fct_*.sql`, `mart_monthly_sales.sql` | Marts with declared grain |
 | `models/marts/*__incremental_merge.sql`, `dim_customers__scd1_merge.sql` | Delete+insert merge SQL |
-| `models/schema.yml` | dbt-style model/test declarations (35 generic tests) |
+| `models/schema.yml` | dbt-style model/test declarations (63 generic tests) |
 | `models/sources.yml` | dbt-style source declarations + freshness |
 | `models/LINEAGE.md` | DAG description |
 | `macros/generic_tests.sql` | The 4 generic-test SQL templates |
-| `tests/singular/*.sql` | 5 singular tests (1 planted fail) |
+| `tests/singular/*.sql` | 7 singular tests (1 planted fail) |
 | `lessons/01..10_*.sql` | The 10 numbered lessons |
 | `src/generate_data.py` | Deterministic SAMPLE generator (seed 31) |
 | `src/build.py` | Full pipeline: load -> models -> merge x2 -> tests -> outputs |
 | `src/run_tests.py` | schema.yml test runner (pass/warn/fail, dbt semantics) |
 | `src/checks.py` | Independent verification from the raw CSVs |
 | `outputs/summary.json` | Every headline number, machine-readable |
-| `outputs/test_results.csv` / `.json` | All 40 test outcomes |
+| `outputs/test_results.csv` / `.json` | All 70 test outcomes |
 | `outputs/lesson_*.csv` | One result file per lesson |
 | `outputs/monthly_sales.csv`, `model_row_counts.csv` | Mart + model sizes |
 | `outputs/dag_diagram.png` | Lineage diagram |
-| `outputs/chart_test_results.png` | 38 pass / 1 warn / 1 fail |
+| `outputs/chart_test_results.png` | 68 pass / 1 warn / 1 fail |
 | `outputs/chart_revenue_trend.png` | Monthly revenue, batch-2 month highlighted |
 | `outputs/dbt_style_build_guide.md` / `.pdf` | Step-by-step build + dbt mapping |
 | `data/raw/*_SAMPLE.csv`, `data/raw/batch2/*` | SAMPLE inputs (see `data/README.md`) |
@@ -120,12 +120,30 @@ python3 src/checks.py          # independent verification, all pass
   `dbt_utils.generate_surrogate_key`).
 - **Incremental merge** is delete+insert by `order_id`
   (dbt: `materialized='incremental'`, `unique_key='order_id'`).
+  The batch is authoritative (no watermark), so a correction
+  replaces even if it lands out of order; there is no delete
+  signal — an order absent from the batch stays.
+- **Staging dedupes every model** to the latest landed row per
+  key, so a re-landed duplicate order/line/product/customer can
+  never double-count. An order with no items stays in the fact
+  at zero money and is named by `assert_orders_have_lines`;
+  a line naming an unknown product keeps its revenue and is
+  named by the relationships test.
+- **The loader validates shape and types first** (exact columns
+  in any order, integer/discount/date/timestamp checks) and
+  builds to a temp DB, swapping in only on success — a missing
+  or malformed drop is a clean FAIL that leaves the previous
+  good build untouched. Semantic bad data (45% discount,
+  WhatsApp channel) still loads and is caught by tests.
 
 ## Honest limits
 
 - Real dbt is not run: no Jinja, no `ref()` graph resolution, no
   dbt docs site. `run_tests.py` re-implements generic-test
-  compilation in ~150 lines to show the mechanism.
+  compilation in ~160 lines to show the mechanism.
+- `accepted_values` and `relationships` pass on NULL, exactly as
+  in real dbt — which is why `schema.yml` pairs them with
+  `not_null` wherever the value must exist.
 - SCD is Type 1 only (no history); a Type 2 snapshot is the natural
   next step and is not claimed here.
 - Freshness in `sources.yml` is declared, not enforced by a

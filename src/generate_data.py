@@ -207,7 +207,12 @@ def main():
            if o["order_date"].startswith("2025-12")][:3]
     corrections, correction_items = [], []
     for o in dec:
-        fixed = {**o, "status": "Completed", "discount_pct": "0.10",
+        # Every correction must actually CHANGE a value: an order
+        # already Completed at 10% is corrected to 5%, not re-sent
+        # identical (that would be a duplicate, not a correction).
+        fixed = {**o, "status": "Completed",
+                 "discount_pct": "0.05" if o["discount_pct"] == "0.10"
+                 else "0.10",
                  "_loaded_at": "2026-02-01 02:00:00"}
         corrections.append(fixed)
         correction_items += [

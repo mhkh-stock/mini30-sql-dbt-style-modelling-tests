@@ -39,30 +39,33 @@
     "fct_orders_rows": 1112,
     "fct_order_lines_rows": 2202,
     "dim_customers_rows": 248,
-    "revenue_pkr": 41160481,
-    "margin_pkr": 7503741
+    "revenue_pkr": 41164249,
+    "margin_pkr": 7507509
   },
   "after_rerun_same_merge": {
     "fct_orders_rows": 1112,
     "fct_order_lines_rows": 2202,
     "dim_customers_rows": 248,
-    "revenue_pkr": 41160481,
-    "margin_pkr": 7503741
+    "revenue_pkr": 41164249,
+    "margin_pkr": 7507509
   },
   "idempotent_rerun": true,
   "full_refresh_reconciliation": {
     "orders": 1112,
-    "revenue_pkr": 41160481,
+    "lines": 2202,
+    "revenue_pkr": 41164249,
     "matches_incremental": true
   },
   "batch2_effect": {
     "new_orders_inserted": 95,
     "new_customers_inserted": 8,
-    "revenue_delta_pkr": 3601968
+    "revenue_delta_pkr": 3605736,
+    "corrected_orders": 3,
+    "duplicate_resends": 5
   },
   "tests": {
-    "total": 40,
-    "pass": 38,
+    "total": 70,
+    "pass": 68,
     "warn": 1,
     "fail": 1
   },
@@ -84,7 +87,7 @@
     "2025-09": 3105929,
     "2025-10": 3937272,
     "2025-11": 3167148,
-    "2025-12": 4156095,
+    "2025-12": 4159863,
     "2026-01": 3601059
   },
   "lesson_rows": {

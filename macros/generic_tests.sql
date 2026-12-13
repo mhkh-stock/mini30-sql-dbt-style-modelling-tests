@@ -17,3 +17,8 @@
 
 -- accepted_values(model, column, values):
 --   SELECT * FROM model WHERE column NOT IN (values...);
+
+-- Teaching note: accepted_values and relationships PASS on NULL
+-- (in SQL, NULL NOT IN (...) is NULL, not true — real dbt has the
+-- same semantics). Pair them with not_null wherever the value
+-- must exist, as models/schema.yml does.

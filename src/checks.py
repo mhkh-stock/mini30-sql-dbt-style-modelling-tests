@@ -102,6 +102,16 @@ def main():
     check("batch2 new orders are Jan 2026",
           sum(o["order_date"].startswith("2026-01")
               for o in orders2) == 95)
+    _b1 = {o["order_id"]: o for o in orders1}
+    _resent = [o for o in orders2 if o["order_id"] in _b1]
+    _changed = [o for o in _resent if any(
+        o[k] != _b1[o["order_id"]][k] for k in
+        ("customer_code", "order_date", "channel", "status",
+         "discount_pct"))]
+    check("batch2: 3 corrections really change values",
+          len(_changed) == 3, str([o["order_id"] for o in _changed]))
+    check("batch2: 5 duplicate re-sends are identical",
+          len(_resent) - len(_changed) == 5)
     check("batch2 corrections+dupes are 2025 orders",
           sum(o["order_date"].startswith("2025-")
               for o in orders2) == 8)
@@ -173,9 +183,9 @@ def main():
     check("final lines 2202", len(final_items) == 2202)
     revenue = sum(a["revenue"] for a in agg.values())
     margin = sum(a["margin"] for a in agg.values())
-    check("revenue recomputed = 41,160,481", revenue == 41160481,
+    check("revenue recomputed = 41,164,249", revenue == 41164249,
           str(revenue))
-    check("margin recomputed = 7,503,741", margin == 7503741)
+    check("margin recomputed = 7,507,509", margin == 7507509)
     check("batch1 revenue = 37,558,513",
           sum(a["revenue"] for a in agg1.values()) == 37558513)
     check("summary after-merge revenue",
@@ -186,12 +196,14 @@ def main():
           == summary["after_rerun_same_merge"])
     check("summary reconciliation matches",
           summary["full_refresh_reconciliation"]
-          == {"orders": 1112, "revenue_pkr": revenue,
+          == {"orders": 1112, "lines": 2202,
+              "revenue_pkr": revenue,
               "matches_incremental": True})
     check("batch2 effect",
           summary["batch2_effect"] == {
               "new_orders_inserted": 95, "new_customers_inserted": 8,
-              "revenue_delta_pkr": 3601968})
+              "revenue_delta_pkr": 3605736,
+              "corrected_orders": 3, "duplicate_resends": 5})
 
     monthly = defaultdict(lambda: [0, 0, 0, 0])
     for a in agg.values():
@@ -277,9 +289,9 @@ def main():
 
     # ---------- tests ----------
     tresults = rows(OUT / "test_results.csv")
-    check("40 tests shipped", len(tresults) == 40)
-    check("test summary 38/1/1",
-          summary["tests"] == {"total": 40, "pass": 38,
+    check("70 tests shipped", len(tresults) == 70)
+    check("test summary 68/1/1",
+          summary["tests"] == {"total": 70, "pass": 68,
                                "warn": 1, "fail": 1})
     by_name = {r["name"]: r for r in tresults}
     check("warn is accepted_values channel, 11 rows",
@@ -299,9 +311,9 @@ def main():
     for r in tresults:
         check(f"test {r['name']} status consistent",
               (int(r["failing_rows"]) == 0) == (r["status"] == "pass"))
-    check("35 generic + 5 singular",
-          sum(r["type"] != "singular" for r in tresults) == 35
-          and sum(r["type"] == "singular" for r in tresults) == 5)
+    check("63 generic + 7 singular",
+          sum(r["type"] != "singular" for r in tresults) == 63
+          and sum(r["type"] == "singular" for r in tresults) == 7)
     for kind in ["unique", "not_null", "relationships",
                  "accepted_values"]:
         check(f"generic kind {kind} present",
@@ -309,7 +321,22 @@ def main():
     tj = json.loads((OUT / "test_results.json").read_text())
     check("test_results.json summary matches",
           tj["summary"] == summary["tests"]
-          and len(tj["results"]) == 40)
+          and len(tj["results"]) == 70)
+    # Re-run every declared test against the DB and compare with
+    # the shipped results: mutating a fact row (discount, status)
+    # must fail this suite, not sail through on shipped CSVs.
+    sys.path.insert(0, str(ROOT / "src"))
+    import run_tests as _rt
+    _rerun = {r["name"]: r for r in _rt.run_all(con)}
+    check("rerun covers every shipped test",
+          set(_rerun) == set(by_name))
+    for _name, _shipped in by_name.items():
+        _again = _rerun.get(_name, {})
+        check(f"test {_name} re-derived from DB",
+              _again.get("status") == _shipped["status"]
+              and _again.get("failing_rows")
+              == int(_shipped["failing_rows"]),
+              f"{_again} vs {_shipped}")
     schema_yml = (ROOT / "models" / "schema.yml").read_text()
     for token in ["unique", "not_null", "relationships",
                   "accepted_values", "severity: warn"]:
@@ -330,6 +357,9 @@ def main():
         check(f"lesson {lf.stem} header",
               list(shipped[0].keys()) == [d[0] for d in cur.description]
               if shipped else True)
+        check(f"lesson {lf.stem} values match DB",
+              [[str(v) for v in row] for row in db_rows]
+              == [list(r.values()) for r in shipped])
 
     # ---------- files / docs / honesty ----------
     for rel in ["README.md", "LICENSE", "requirements.txt",
@@ -359,14 +389,82 @@ def main():
           len((ROOT / "LICENSE").read_bytes()) == 270)
     check(".gitignore excludes demo.db",
           "demo.db" in (ROOT / ".gitignore").read_text())
-    for needle in ["41,160,481", "7,503,741", "38 pass / 1 warn / 1 fail",
+    for needle in ["41,164,249", "7,507,509", "68 pass / 1 warn / 1 fail",
                    "1,112", "2,202", "SAMPLE", "Real dbt is NOT run",
-                   "Sawan Traders", "3,601,968"]:
+                   "Sawan Traders", "3,605,736"]:
         check(f"README carries '{needle}'", needle in readme)
     guide = (OUT / "dbt_style_build_guide.md").read_text()
     check("guide carries test outcome + delta",
-          "38 pass / 1 warn / 1 fail" in guide
-          and "3,601,968" in guide)
+          "68 pass / 1 warn / 1 fail" in guide
+          and "3,605,736" in guide)
+
+    for month in sorted(monthly):
+        check(f"guide carries {month} revenue",
+              f"{monthly[month][2]:,}" in guide)
+    # PDF: monthly table must sit under its own heading, before
+    # the dbt-mapping section (content-stream order = draw order)
+    import base64 as _b64
+    import re as _re
+    import zlib as _zlib
+    _pdf = (OUT / "dbt_style_build_guide.pdf").read_bytes()
+    _text = b""
+    for _stream in _re.findall(rb"stream\r?\n(.*?)~>endstream",
+                               _pdf, _re.S):
+        try:
+            _text += _zlib.decompress(
+                _b64.a85decode(b"<~" + _stream + b"~>", adobe=True))
+        except Exception:
+            pass
+    check("guide pdf monthly table before mapping section",
+          0 < _text.find(b"Monthly recognised")
+          < _text.find(b"Mapping to real dbt"),
+          f"{_text.find(b'Monthly recognised')} vs "
+          f"{_text.find(b'Mapping to real dbt')}")
+
+    # loader + runner regression units (variant-proofed bugs)
+    import build as _build
+    import tempfile as _tf
+
+    def _loader_case(name, header, row, expect_fail):
+        with _tf.TemporaryDirectory() as _td:
+            _path = Path(_td) / "orders_batch2_SAMPLE.csv"
+            _path.write_text(",".join(header) + "\n"
+                             + ",".join(row) + "\n")
+            try:
+                _build.read_csv_validated("raw_orders_batch2", _path)
+                _failed = False
+            except SystemExit:
+                _failed = True
+            check(f"loader {name}", _failed == expect_fail)
+
+    _hdr = _build.EXPECTED_COLUMNS["raw_orders_batch2"]
+    _row = ["ORD-1", "CUST-001", "2026-01-05", "Online",
+            "Completed", "0.10", "2026-02-01 02:00:00"]
+    _loader_case("accepts valid row", _hdr, _row, False)
+    _loader_case("accepts reordered columns",
+                 list(reversed(_hdr)), list(reversed(_row)), False)
+    _loader_case("rejects missing column", _hdr[:-1], _row[:-1], True)
+    _loader_case("rejects extra column",
+                 _hdr + ["note"], _row + ["x"], True)
+    _bad = list(_row); _bad[5] = "abc"
+    _loader_case("rejects non-numeric discount", _hdr, _bad, True)
+    _bad = list(_row); _bad[5] = "-0.50"
+    _loader_case("rejects negative discount", _hdr, _bad, True)
+    _bad = list(_row); _bad[2] = "2026-13-45"
+    _loader_case("rejects impossible date", _hdr, _bad, True)
+    _bad = list(_row); _bad[2] = "5/1/2026"
+    _loader_case("rejects single-digit DD/MM date", _hdr, _bad, True)
+    _bad = list(_row); _bad[1] = ""
+    _loader_case("rejects empty customer key", _hdr, _bad, True)
+    try:
+        _rt.generic_sql("fct_orders", "channel",
+                        {"accepted_values": {
+                            "values": ["Online"],
+                            "severity": "warning"}})
+        check("runner rejects bad severity", False)
+    except ValueError:
+        check("runner rejects bad severity", True)
+    check("md5 of NULL key stays NULL", _rt.md5_key(None) is None)
 
     # category + channel revenue: python vs DB
     cat_of = {p["product_code"]: canon(p["category"], CATEGORY)

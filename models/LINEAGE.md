@@ -10,7 +10,7 @@ raw_*_batch2 ───────> stg_*_batch2 ──> int_order_lines_batch2 
 stg_customers_batch2 ───────────────────(SCD1 merge)──> dim_customers
 (spine CTE) ──────────────────────────> dim_date ───────> fct_orders.date_key
 fct_orders ───────────────────────────> mart_monthly_sales
-schema.yml + tests/singular/ ─────────> 40 tests over staging + marts
+schema.yml + tests/singular/ ─────────> 70 tests over staging + marts
 ```
 
 Rules the DAG enforces: staging never joins business tables;

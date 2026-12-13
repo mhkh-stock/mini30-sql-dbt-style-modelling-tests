@@ -3,6 +3,10 @@
 # relationships / accepted_values) exactly as dbt would — a test
 # passes when its query returns ZERO rows. severity: warn reports
 # without failing the build; the default severity is error.
+# Note the dbt truth this pack teaches: accepted_values and
+# relationships PASS on NULL (NULL NOT IN (...) is not true), so
+# every accepted_values / relationships column that must exist
+# also carries not_null.
 version: 2
 models:
   - name: stg_customers
@@ -14,6 +18,18 @@ models:
         tests: [not_null]
       - name: segment
         tests:
+          - not_null
+          - accepted_values: {values: [Retail, Wholesale]}
+  - name: stg_customers_batch2
+    description: "Cleaned batch-2 customers, one row per code."
+    columns:
+      - name: customer_code
+        tests: [unique, not_null]
+      - name: city
+        tests: [not_null]
+      - name: segment
+        tests:
+          - not_null
           - accepted_values: {values: [Retail, Wholesale]}
   - name: stg_products
     description: "Cleaned catalogue, prices cast to INTEGER PKR."
@@ -22,6 +38,7 @@ models:
         tests: [unique, not_null]
       - name: category
         tests:
+          - not_null
           - accepted_values:
               values: [Electronics, Furniture, Kitchen, Stationery]
       - name: unit_price_pkr
@@ -33,10 +50,35 @@ models:
         tests: [unique, not_null]
       - name: customer_code
         tests:
+          - not_null
           - relationships: {to: stg_customers, field: customer_code}
+      - name: order_date
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
       - name: status
         tests:
+          - not_null
           - accepted_values: {values: [Completed, Cancelled, Returned]}
+      - name: discount_pct
+        tests: [not_null]
+  - name: stg_orders_batch2
+    description: "Cleaned batch-2 orders (new + corrections + dupes)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_code
+        tests: [not_null]
+      - name: order_date
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values: {values: [Completed, Cancelled, Returned]}
+      - name: discount_pct
+        tests: [not_null]
   - name: dim_customers
     description: "SCD1 customer dimension, md5 surrogate key."
     columns:
@@ -44,6 +86,10 @@ models:
         tests: [unique, not_null]
       - name: customer_code
         tests: [unique, not_null]
+      - name: city
+        tests: [not_null]
+      - name: segment
+        tests: [not_null]
   - name: dim_products
     description: "Product dimension, md5 surrogate key."
     columns:
@@ -51,6 +97,8 @@ models:
         tests: [unique, not_null]
       - name: product_code
         tests: [unique, not_null]
+      - name: category
+        tests: [not_null]
   - name: dim_date
     description: "Calendar spine 2025-01-01..2026-01-31."
     columns:
@@ -69,9 +117,11 @@ models:
           - not_null
       - name: date_key
         tests:
+          - not_null
           - relationships: {to: dim_date, field: date_key}
       - name: channel
         tests:
+          - not_null
           # WhatsApp orders exist in the SAMPLE data but are not yet
           # an approved channel: warn, do not fail the build.
           - accepted_values:
@@ -79,6 +129,7 @@ models:
               severity: warn
       - name: status
         tests:
+          - not_null
           - accepted_values: {values: [Completed, Cancelled, Returned]}
       - name: revenue_pkr
         tests: [not_null]
@@ -87,7 +138,10 @@ models:
     columns:
       - name: order_id
         tests:
+          - not_null
           - relationships: {to: fct_orders, field: order_id}
+      - name: line_no
+        tests: [not_null]
       - name: product_key
         tests:
           - relationships: {to: dim_products, field: product_key}

@@ -27,11 +27,16 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def md5_key(value):
+    """Surrogate key; NULL natural key stays NULL (never md5('None'))."""
+    if value is None:
+        return None
+    return hashlib.md5(str(value).encode()).hexdigest()
+
+
 def connect(db_path):
     con = sqlite3.connect(db_path)
-    con.create_function(
-        "md5", 1,
-        lambda s: hashlib.md5(str(s).encode()).hexdigest())
+    con.create_function("md5", 1, md5_key)
     return con
 
 
@@ -43,6 +48,10 @@ def generic_sql(model, column, test):
         kind, cfg = next(iter(test.items()))
         cfg = cfg or {}
     severity = cfg.get("severity", "error")
+    if severity not in ("warn", "error"):
+        raise ValueError(
+            f"bad severity {severity!r} for {model}.{column} "
+            "(expected 'warn' or 'error')")
     if kind == "unique":
         sql = (f"SELECT {column}, COUNT(*) AS n FROM {model} "
                f"WHERE {column} IS NOT NULL "
@@ -50,12 +59,20 @@ def generic_sql(model, column, test):
     elif kind == "not_null":
         sql = f"SELECT * FROM {model} WHERE {column} IS NULL"
     elif kind == "relationships":
+        if "to" not in cfg or "field" not in cfg:
+            raise ValueError(
+                f"relationships test on {model}.{column} "
+                "needs 'to' and 'field'")
         sql = (f"SELECT {model}.{column} FROM {model} "
                f"LEFT JOIN {cfg['to']} "
                f"ON {model}.{column} = {cfg['to']}.{cfg['field']} "
                f"WHERE {model}.{column} IS NOT NULL "
                f"AND {cfg['to']}.{cfg['field']} IS NULL")
     elif kind == "accepted_values":
+        if not cfg.get("values"):
+            raise ValueError(
+                f"accepted_values test on {model}.{column} "
+                "needs a non-empty 'values' list")
         vals = ", ".join("'" + str(v).replace("'", "''") + "'"
                          for v in cfg["values"])
         sql = f"SELECT * FROM {model} WHERE {column} NOT IN ({vals})"
@@ -67,6 +84,8 @@ def generic_sql(model, column, test):
 def collect_tests():
     schema = yaml.safe_load(
         (ROOT / "models" / "schema.yml").read_text())
+    if not isinstance(schema, dict) or not schema.get("models"):
+        raise ValueError("models/schema.yml declares no models")
     tests = []
     for model in schema["models"]:
         for col in model.get("columns", []):
@@ -81,8 +100,13 @@ def collect_tests():
         text = path.read_text()
         severity = "error"
         for line in text.splitlines():
-            if line.strip().lower().startswith("-- severity:"):
-                severity = line.split(":", 1)[1].strip()
+            stripped = line.strip().lower()
+            if stripped.startswith("--") and "severity:" in stripped:
+                severity = stripped.split("severity:", 1)[1].strip()
+        if severity not in ("warn", "error"):
+            raise ValueError(
+                f"bad severity {severity!r} in {path.name} "
+                "(expected 'warn' or 'error')")
         tests.append({"name": path.stem, "type": "singular",
                       "model": "-", "column": "-", "sql": text,
                       "severity": severity})
@@ -99,6 +123,10 @@ def run_all(con):
                            ("name", "type", "model", "column",
                             "severity")},
                         "failing_rows": failing, "status": status})
+    names = [r["name"] for r in results]
+    if len(names) != len(set(names)):
+        dupes = sorted({n for n in names if names.count(n) > 1})
+        raise ValueError(f"duplicate test names: {dupes}")
     return results
 
 
@@ -112,8 +140,17 @@ def summarise(results):
 
 
 def main():
-    con = connect(ROOT / "data" / "demo.db")
-    results = run_all(con)
+    db_path = ROOT / "data" / "demo.db"
+    if not db_path.exists():
+        print("FAIL: data/demo.db not found — "
+              "run python3 src/build.py first")
+        return 2
+    con = connect(db_path)
+    try:
+        results = run_all(con)
+    except ValueError as exc:
+        print(f"FAIL: {exc}")
+        return 2
     for r in results:
         print(f"{r['status'].upper():4}  {r['name']}"
               f"  (failing rows: {r['failing_rows']})")

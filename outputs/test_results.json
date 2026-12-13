@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total": 40,
-    "pass": 38,
+    "total": 70,
+    "pass": 68,
     "warn": 1,
     "fail": 1
   },
@@ -34,9 +34,63 @@
       "status": "pass"
     },
     {
+      "name": "not_null_stg_customers_segment",
+      "type": "not_null",
+      "model": "stg_customers",
+      "column": "segment",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "accepted_values_stg_customers_segment",
       "type": "accepted_values",
       "model": "stg_customers",
+      "column": "segment",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "unique_stg_customers_batch2_customer_code",
+      "type": "unique",
+      "model": "stg_customers_batch2",
+      "column": "customer_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_customers_batch2_customer_code",
+      "type": "not_null",
+      "model": "stg_customers_batch2",
+      "column": "customer_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_customers_batch2_city",
+      "type": "not_null",
+      "model": "stg_customers_batch2",
+      "column": "city",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_customers_batch2_segment",
+      "type": "not_null",
+      "model": "stg_customers_batch2",
+      "column": "segment",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "accepted_values_stg_customers_batch2_segment",
+      "type": "accepted_values",
+      "model": "stg_customers_batch2",
       "column": "segment",
       "severity": "error",
       "failing_rows": 0,
@@ -56,6 +110,15 @@
       "type": "not_null",
       "model": "stg_products",
       "column": "product_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_products_category",
+      "type": "not_null",
+      "model": "stg_products",
+      "column": "category",
       "severity": "error",
       "failing_rows": 0,
       "status": "pass"
@@ -97,6 +160,15 @@
       "status": "pass"
     },
     {
+      "name": "not_null_stg_orders_customer_code",
+      "type": "not_null",
+      "model": "stg_orders",
+      "column": "customer_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "relationships_stg_orders_customer_code",
       "type": "relationships",
       "model": "stg_orders",
@@ -106,10 +178,118 @@
       "status": "pass"
     },
     {
+      "name": "not_null_stg_orders_order_date",
+      "type": "not_null",
+      "model": "stg_orders",
+      "column": "order_date",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_channel",
+      "type": "not_null",
+      "model": "stg_orders",
+      "column": "channel",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_status",
+      "type": "not_null",
+      "model": "stg_orders",
+      "column": "status",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "accepted_values_stg_orders_status",
       "type": "accepted_values",
       "model": "stg_orders",
       "column": "status",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_discount_pct",
+      "type": "not_null",
+      "model": "stg_orders",
+      "column": "discount_pct",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "unique_stg_orders_batch2_order_id",
+      "type": "unique",
+      "model": "stg_orders_batch2",
+      "column": "order_id",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_order_id",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "order_id",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_customer_code",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "customer_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_order_date",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "order_date",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_channel",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "channel",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_status",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "status",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "accepted_values_stg_orders_batch2_status",
+      "type": "accepted_values",
+      "model": "stg_orders_batch2",
+      "column": "status",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_stg_orders_batch2_discount_pct",
+      "type": "not_null",
+      "model": "stg_orders_batch2",
+      "column": "discount_pct",
       "severity": "error",
       "failing_rows": 0,
       "status": "pass"
@@ -151,6 +331,24 @@
       "status": "pass"
     },
     {
+      "name": "not_null_dim_customers_city",
+      "type": "not_null",
+      "model": "dim_customers",
+      "column": "city",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_dim_customers_segment",
+      "type": "not_null",
+      "model": "dim_customers",
+      "column": "segment",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "unique_dim_products_product_key",
       "type": "unique",
       "model": "dim_products",
@@ -182,6 +380,15 @@
       "type": "not_null",
       "model": "dim_products",
       "column": "product_code",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_dim_products_category",
+      "type": "not_null",
+      "model": "dim_products",
+      "column": "category",
       "severity": "error",
       "failing_rows": 0,
       "status": "pass"
@@ -259,10 +466,28 @@
       "status": "pass"
     },
     {
+      "name": "not_null_fct_orders_date_key",
+      "type": "not_null",
+      "model": "fct_orders",
+      "column": "date_key",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "relationships_fct_orders_date_key",
       "type": "relationships",
       "model": "fct_orders",
       "column": "date_key",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_fct_orders_channel",
+      "type": "not_null",
+      "model": "fct_orders",
+      "column": "channel",
       "severity": "error",
       "failing_rows": 0,
       "status": "pass"
@@ -275,6 +500,15 @@
       "severity": "warn",
       "failing_rows": 11,
       "status": "warn"
+    },
+    {
+      "name": "not_null_fct_orders_status",
+      "type": "not_null",
+      "model": "fct_orders",
+      "column": "status",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
     },
     {
       "name": "accepted_values_fct_orders_status",
@@ -295,10 +529,28 @@
       "status": "pass"
     },
     {
+      "name": "not_null_fct_order_lines_order_id",
+      "type": "not_null",
+      "model": "fct_order_lines",
+      "column": "order_id",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
       "name": "relationships_fct_order_lines_order_id",
       "type": "relationships",
       "model": "fct_order_lines",
       "column": "order_id",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "not_null_fct_order_lines_line_no",
+      "type": "not_null",
+      "model": "fct_order_lines",
+      "column": "line_no",
       "severity": "error",
       "failing_rows": 0,
       "status": "pass"
@@ -341,6 +593,24 @@
     },
     {
       "name": "assert_no_negative_amounts",
+      "type": "singular",
+      "model": "-",
+      "column": "-",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "assert_no_orphan_items",
+      "type": "singular",
+      "model": "-",
+      "column": "-",
+      "severity": "error",
+      "failing_rows": 0,
+      "status": "pass"
+    },
+    {
+      "name": "assert_orders_have_lines",
       "type": "singular",
       "model": "-",
       "column": "-",
