@@ -1,0 +1,16 @@
+model,rows
+stg_customers,240
+stg_customers_batch2,8
+stg_products,24
+stg_orders,1017
+stg_orders_batch2,103
+stg_order_items,2021
+stg_order_items_batch2,199
+int_order_lines,2021
+int_order_lines_batch2,199
+dim_customers,248
+dim_products,24
+dim_date,396
+fct_orders,1112
+fct_order_lines,2202
+mart_monthly_sales,13

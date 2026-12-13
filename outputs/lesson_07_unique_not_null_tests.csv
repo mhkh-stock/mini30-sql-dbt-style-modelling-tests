@@ -1,0 +1,3 @@
+test_name,failing_rows
+unique: fct_orders.order_id,0
+not_null: fct_orders.revenue_pkr,0

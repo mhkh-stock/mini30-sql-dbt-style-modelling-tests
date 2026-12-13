@@ -1,0 +1,9 @@
+customer_code,customer_name,city,segment,signup_date,_loaded_at
+CUST-241,Mahnoor Chaudhry,Rawalpindi,Retail,2023-09-06,2026-02-01 02:00:00
+CUST-242,Bilal Butt,Karachi,Retail,2024-07-17,2026-02-01 02:00:00
+CUST-243,Noor Aslam,MULTAN,Retail,2023-09-19,2026-02-01 02:00:00
+CUST-244,Zainab Iqbal,Islamabad,Wholesale,2025-01-15,2026-02-01 02:00:00
+CUST-245,Zainab Raza,Sialkot,retail,2024-09-26,2026-02-01 02:00:00
+CUST-246,Zainab Akhtar,Karachi,Wholesale,2023-03-07,2026-02-01 02:00:00
+CUST-247,Omar Iqbal,Rawalpindi,Retail,2025-04-26,2026-02-01 02:00:00
+CUST-248,Hassan Aslam,Gujranwala,Wholesale,2023-06-02,2026-02-01 02:00:00

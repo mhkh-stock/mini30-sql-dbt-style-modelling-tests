@@ -1,0 +1,102 @@
+{
+  "pack": "Mini #30 \u2014 SQL dbt-Style Modelling & Tests Pack",
+  "store_sample": "Sawan Traders (fictional, SAMPLE data only)",
+  "engine": "dbt concepts in plain SQL on SQLite; real dbt NOT run",
+  "raw_rows": {
+    "raw_customers": 246,
+    "raw_products": 24,
+    "raw_orders": 1017,
+    "raw_order_items": 2021,
+    "raw_customers_batch2": 8,
+    "raw_orders_batch2": 103,
+    "raw_order_items_batch2": 199
+  },
+  "model_rows": {
+    "stg_customers": 240,
+    "stg_customers_batch2": 8,
+    "stg_products": 24,
+    "stg_orders": 1017,
+    "stg_orders_batch2": 103,
+    "stg_order_items": 2021,
+    "stg_order_items_batch2": 199,
+    "int_order_lines": 2021,
+    "int_order_lines_batch2": 199,
+    "dim_customers": 248,
+    "dim_products": 24,
+    "dim_date": 396,
+    "fct_orders": 1112,
+    "fct_order_lines": 2202,
+    "mart_monthly_sales": 13
+  },
+  "batch1_before_merge": {
+    "fct_orders_rows": 1017,
+    "fct_order_lines_rows": 2021,
+    "dim_customers_rows": 240,
+    "revenue_pkr": 37558513,
+    "margin_pkr": 6813913
+  },
+  "after_batch2_merge": {
+    "fct_orders_rows": 1112,
+    "fct_order_lines_rows": 2202,
+    "dim_customers_rows": 248,
+    "revenue_pkr": 41160481,
+    "margin_pkr": 7503741
+  },
+  "after_rerun_same_merge": {
+    "fct_orders_rows": 1112,
+    "fct_order_lines_rows": 2202,
+    "dim_customers_rows": 248,
+    "revenue_pkr": 41160481,
+    "margin_pkr": 7503741
+  },
+  "idempotent_rerun": true,
+  "full_refresh_reconciliation": {
+    "orders": 1112,
+    "revenue_pkr": 41160481,
+    "matches_incremental": true
+  },
+  "batch2_effect": {
+    "new_orders_inserted": 95,
+    "new_customers_inserted": 8,
+    "revenue_delta_pkr": 3601968
+  },
+  "tests": {
+    "total": 40,
+    "pass": 38,
+    "warn": 1,
+    "fail": 1
+  },
+  "test_warnings": [
+    "accepted_values_fct_orders_channel"
+  ],
+  "test_failures": [
+    "assert_discount_within_policy"
+  ],
+  "monthly_revenue_pkr": {
+    "2025-01": 2431807,
+    "2025-02": 2805391,
+    "2025-03": 3123305,
+    "2025-04": 2269214,
+    "2025-05": 3230551,
+    "2025-06": 2976557,
+    "2025-07": 3369768,
+    "2025-08": 2986385,
+    "2025-09": 3105929,
+    "2025-10": 3937272,
+    "2025-11": 3167148,
+    "2025-12": 4156095,
+    "2026-01": 3601059
+  },
+  "lesson_rows": {
+    "01_staging_rename_cast": 11,
+    "02_dedupe_latest_record": 1,
+    "03_surrogate_keys": 10,
+    "04_scd1_dimension": 3,
+    "05_fact_grain_and_measures": 3,
+    "06_relationships_test": 0,
+    "07_unique_not_null_tests": 2,
+    "08_accepted_values_warn": 1,
+    "09_incremental_merge_batch2": 1,
+    "10_idempotency_and_reconciliation": 1
+  }
+}

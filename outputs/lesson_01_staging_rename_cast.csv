@@ -1,0 +1,12 @@
+channel,status,orders
+In-Store,Cancelled,24
+In-Store,Completed,458
+In-Store,Returned,12
+Online,Cancelled,17
+Online,Completed,264
+Online,Returned,6
+Phone,Cancelled,15
+Phone,Completed,202
+Phone,Returned,10
+WhatsApp,Completed,8
+WhatsApp,Returned,1

@@ -1,0 +1,4 @@
+status,orders,units,net_amount_pkr,revenue_pkr,margin_pkr
+Cancelled,59,168,2225197,0,0
+Completed,1021,2780,41160481,41160481,7503741
+Returned,32,107,1194904,0,0

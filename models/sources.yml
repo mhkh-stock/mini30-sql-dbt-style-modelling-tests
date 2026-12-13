@@ -1,0 +1,26 @@
+# dbt-style source declarations. In real dbt these become
+# {{ source('sawan_raw', 'orders') }} references with freshness
+# checks; here src/build.py loads the CSVs into these raw tables.
+version: 2
+sources:
+  - name: sawan_raw
+    description: "Sawan Traders SAMPLE raw drops (fictional store)."
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 2, period: day}
+      error_after: {count: 7, period: day}
+    tables:
+      - name: raw_customers
+        description: "Customer feed; contains duplicates on purpose."
+      - name: raw_products
+        description: "Catalogue; prices arrive as comma text."
+      - name: raw_orders
+        description: "Batch 1 orders, Jan-Dec 2025."
+      - name: raw_order_items
+        description: "Batch 1 order lines."
+      - name: raw_customers_batch2
+        description: "Batch 2 new customers, Jan 2026."
+      - name: raw_orders_batch2
+        description: "Batch 2: Jan 2026 + corrections + duplicates."
+      - name: raw_order_items_batch2
+        description: "Batch 2 order lines."

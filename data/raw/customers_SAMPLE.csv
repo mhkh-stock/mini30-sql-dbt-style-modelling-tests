@@ -1,0 +1,247 @@
+customer_code,customer_name,city,segment,signup_date,_loaded_at
+CUST-001,Rabia Sheikh,  Peshawar ,  Retail ,2023-01-13,2026-01-01 02:00:00
+CUST-002,Sana Aslam,  Islamabad ,Retail,2023-04-26,2026-01-01 02:00:00
+CUST-003,Maryam Saleem,Sialkot,wholesale,2023-05-20,2026-01-01 02:00:00
+CUST-004,Hamza Qureshi,Rawalpindi,Retail,2023-01-21,2026-01-01 02:00:00
+CUST-005,Usman Hussain,Peshawar,wholesale,2023-09-10,2026-01-01 02:00:00
+CUST-006,Hira Farooq,Islamabad,RETAIL,2023-02-22,2026-01-01 02:00:00
+CUST-007,Tariq Saleem,Rawalpindi,Retail,2025-01-22,2026-01-01 02:00:00
+CUST-008,Omar Aslam,QUETTA,Retail,2023-07-18,2026-01-01 02:00:00
+CUST-009,Hamza Anwar,Multan,Retail,2024-08-08,2026-01-01 02:00:00
+CUST-010,Hira Chaudhry,  Karachi ,Retail,2023-11-10,2026-01-01 02:00:00
+CUST-011,Iqra Sheikh,Peshawar,Retail,2024-09-07,2026-01-01 02:00:00
+CUST-012,Ayesha Saleem,Rawalpindi,Wholesale,2023-07-21,2026-01-01 02:00:00
+CUST-013,Sana Sheikh,faisalabad,Retail,2023-02-19,2026-01-01 02:00:00
+CUST-014,Omar Iqbal,Islamabad,Wholesale,2023-07-25,2026-01-01 02:00:00
+CUST-015,Hassan Farooq,Gujranwala,WHOLESALE,2024-06-08,2026-01-01 02:00:00
+CUST-016,Rabia Raza,Gujranwala,Retail,2023-04-25,2026-01-01 02:00:00
+CUST-017,Rabia Farooq,RAWALPINDI,Retail,2025-02-22,2026-01-01 02:00:00
+CUST-018,Hira Ahmed,  Islamabad ,WHOLESALE,2024-04-01,2026-01-01 02:00:00
+CUST-019,Usman Hussain,Faisalabad,Wholesale,2024-09-20,2026-01-01 02:00:00
+CUST-020,Tariq Nawaz,Rawalpindi,Wholesale,2024-12-12,2026-01-01 02:00:00
+CUST-021,Shahid Qureshi,Islamabad,Wholesale,2025-01-04,2026-01-01 02:00:00
+CUST-022,Usman Chaudhry,Peshawar,RETAIL,2025-02-01,2026-01-01 02:00:00
+CUST-023,Ayesha Akhtar,  Rawalpindi ,Retail,2024-11-15,2026-01-01 02:00:00
+CUST-024,Noor Chaudhry,Sialkot,Retail,2023-07-29,2026-01-01 02:00:00
+CUST-025,Fatima Ahmed,Quetta,Retail,2025-04-27,2026-01-01 02:00:00
+CUST-026,Noor Farooq,Rawalpindi,Wholesale,2023-07-27,2026-01-01 02:00:00
+CUST-027,Maryam Hussain,Multan,retail,2023-07-23,2026-01-01 02:00:00
+CUST-028,Ali Aslam,Gujranwala,Wholesale,2023-08-10,2026-01-01 02:00:00
+CUST-029,Hassan Iqbal,PESHAWAR,  Wholesale ,2024-10-29,2026-01-01 02:00:00
+CUST-030,Rabia Khan,Lahore,Retail,2025-04-07,2026-01-01 02:00:00
+CUST-031,Maryam Chaudhry,Peshawar,Retail,2023-11-04,2026-01-01 02:00:00
+CUST-032,Sana Qureshi,Karachi,RETAIL,2023-05-26,2026-01-01 02:00:00
+CUST-033,Rabia Chaudhry,Quetta,Retail,2024-07-09,2026-01-01 02:00:00
+CUST-034,Hamza Hussain,Sialkot,RETAIL,2024-02-01,2026-01-01 02:00:00
+CUST-035,Maryam Aslam,Lahore,Retail,2024-08-07,2026-01-01 02:00:00
+CUST-036,Hassan Sheikh,sialkot,Retail,2023-11-28,2026-01-01 02:00:00
+CUST-037,Noor Raza,Lahore,Retail,2025-02-17,2026-01-01 02:00:00
+CUST-038,Sana Saleem,  Sialkot ,Retail,2023-08-19,2026-01-01 02:00:00
+CUST-039,Shahid Butt,Quetta,Retail,2024-04-29,2026-01-01 02:00:00
+CUST-040,Omar Aslam,Islamabad,Wholesale,2025-04-26,2026-01-01 02:00:00
+CUST-041,Imran Nawaz,Multan,Retail,2023-02-28,2026-01-01 02:00:00
+CUST-042,Shahid Ahmed,Peshawar,  Retail ,2023-03-01,2026-01-01 02:00:00
+CUST-043,Tariq Qureshi,Peshawar,Retail,2025-01-22,2026-01-01 02:00:00
+CUST-044,Fatima Raza,Gujranwala,  Retail ,2024-04-09,2026-01-01 02:00:00
+CUST-045,Shahid Aslam,Faisalabad,Retail,2024-01-26,2026-01-01 02:00:00
+CUST-046,Hassan Saleem,Peshawar,Retail,2025-05-04,2026-01-01 02:00:00
+CUST-047,Hira Sheikh,Karachi,Retail,2023-09-24,2026-01-01 02:00:00
+CUST-048,Shahid Akhtar,rawalpindi,Retail,2025-03-09,2026-01-01 02:00:00
+CUST-049,Rabia Anwar,  Multan ,Retail,2024-07-08,2026-01-01 02:00:00
+CUST-050,Hassan Qureshi,Multan,Retail,2023-03-05,2026-01-01 02:00:00
+CUST-051,Omar Sheikh,Gujranwala,Retail,2025-03-03,2026-01-01 02:00:00
+CUST-052,Imran Iqbal,  Faisalabad ,Retail,2024-08-29,2026-01-01 02:00:00
+CUST-053,Shahid Qureshi,Gujranwala,Retail,2024-08-31,2026-01-01 02:00:00
+CUST-054,Mahnoor Iqbal,Islamabad,Retail,2024-10-23,2026-01-01 02:00:00
+CUST-055,Bilal Akhtar,Quetta,Retail,2024-06-30,2026-01-01 02:00:00
+CUST-056,Imran Farooq,Peshawar,Retail,2023-05-17,2026-01-01 02:00:00
+CUST-057,Ahmed Anwar,Multan,Retail,2023-12-11,2026-01-01 02:00:00
+CUST-058,Zainab Iqbal,Rawalpindi,Wholesale,2024-05-09,2026-01-01 02:00:00
+CUST-059,Bilal Malik,Gujranwala,retail,2023-12-21,2026-01-01 02:00:00
+CUST-060,Fatima Farooq,  Gujranwala ,Retail,2023-01-20,2026-01-01 02:00:00
+CUST-061,Zainab Ahmed,Faisalabad,retail,2024-03-01,2026-01-01 02:00:00
+CUST-062,Hira Chaudhry,Islamabad,retail,2024-02-18,2026-01-01 02:00:00
+CUST-063,Hamza Chaudhry,Karachi,Retail,2023-05-28,2026-01-01 02:00:00
+CUST-064,Rabia Farooq,Sialkot,Retail,2024-09-12,2026-01-01 02:00:00
+CUST-065,Ahmed Aslam,Rawalpindi,Retail,2024-12-29,2026-01-01 02:00:00
+CUST-066,Ayesha Butt,Rawalpindi,Retail,2024-09-07,2026-01-01 02:00:00
+CUST-067,Shahid Farooq,Rawalpindi,Retail,2023-10-23,2026-01-01 02:00:00
+CUST-068,Shahid Qureshi,Peshawar,Retail,2023-09-30,2026-01-01 02:00:00
+CUST-069,Fatima Khan,Quetta,Wholesale,2025-01-14,2026-01-01 02:00:00
+CUST-070,Rabia Akhtar,Karachi,Wholesale,2025-04-28,2026-01-01 02:00:00
+CUST-071,Shahid Anwar,Sialkot,WHOLESALE,2025-05-26,2026-01-01 02:00:00
+CUST-072,Tariq Ahmed,Peshawar,Retail,2023-09-03,2026-01-01 02:00:00
+CUST-073,Hassan Malik,Quetta,Wholesale,2024-02-11,2026-01-01 02:00:00
+CUST-074,Hira Anwar,  Rawalpindi ,Wholesale,2024-02-06,2026-01-01 02:00:00
+CUST-075,Fatima Butt,Faisalabad,RETAIL,2023-12-17,2026-01-01 02:00:00
+CUST-076,Hamza Ahmed,Quetta,Retail,2024-02-10,2026-01-01 02:00:00
+CUST-077,Shahid Nawaz,Faisalabad,retail,2024-06-03,2026-01-01 02:00:00
+CUST-078,Hira Chaudhry,Multan,retail,2024-01-15,2026-01-01 02:00:00
+CUST-079,Imran Malik,Karachi,WHOLESALE,2023-09-17,2026-01-01 02:00:00
+CUST-080,Shahid Hussain,faisalabad,Retail,2024-07-14,2026-01-01 02:00:00
+CUST-081,Tariq Ahmed,LAHORE,  Retail ,2024-01-26,2026-01-01 02:00:00
+CUST-082,Shahid Malik,karachi,Retail,2023-05-01,2026-01-01 02:00:00
+CUST-083,Zainab Qureshi,Karachi,Retail,2025-03-10,2026-01-01 02:00:00
+CUST-084,Hira Akhtar,Sialkot,Wholesale,2023-02-20,2026-01-01 02:00:00
+CUST-085,Maryam Khan,Lahore,Retail,2024-04-26,2026-01-01 02:00:00
+CUST-086,Tariq Aslam,Gujranwala,Retail,2024-09-11,2026-01-01 02:00:00
+CUST-087,Imran Sheikh,Sialkot,Wholesale,2023-05-29,2026-01-01 02:00:00
+CUST-088,Hassan Anwar,Multan,Retail,2025-02-11,2026-01-01 02:00:00
+CUST-089,Hamza Farooq,Karachi,  Retail ,2024-09-10,2026-01-01 02:00:00
+CUST-090,Bilal Aslam,Karachi,Retail,2023-01-02,2026-01-01 02:00:00
+CUST-091,Imran Hussain,MULTAN,Retail,2025-05-11,2026-01-01 02:00:00
+CUST-092,Hamza Chaudhry,Sialkot,Retail,2024-02-11,2026-01-01 02:00:00
+CUST-093,Ali Akhtar,Gujranwala,Retail,2023-07-21,2026-01-01 02:00:00
+CUST-094,Maryam Saleem,Karachi,Retail,2025-03-26,2026-01-01 02:00:00
+CUST-095,Iqra Qureshi,Gujranwala,Retail,2025-05-25,2026-01-01 02:00:00
+CUST-096,Noor Khan,Gujranwala,Wholesale,2024-05-31,2026-01-01 02:00:00
+CUST-097,Imran Qureshi,Karachi,Retail,2024-03-27,2026-01-01 02:00:00
+CUST-098,Iqra Nawaz,Lahore,RETAIL,2023-12-01,2026-01-01 02:00:00
+CUST-099,Ahmed Malik,Gujranwala,Retail,2024-10-05,2026-01-01 02:00:00
+CUST-100,Rabia Akhtar,Gujranwala,retail,2024-03-11,2026-01-01 02:00:00
+CUST-101,Fatima Aslam,gujranwala,Retail,2025-04-28,2026-01-01 02:00:00
+CUST-102,Imran Anwar,Faisalabad,Retail,2024-03-20,2026-01-01 02:00:00
+CUST-103,Noor Farooq,Peshawar,Retail,2023-09-02,2026-01-01 02:00:00
+CUST-104,Hira Khan,Multan,Retail,2023-09-17,2026-01-01 02:00:00
+CUST-105,Sana Raza,Gujranwala,Retail,2024-02-16,2026-01-01 02:00:00
+CUST-106,Ahmed Akhtar,Islamabad,Retail,2024-10-19,2026-01-01 02:00:00
+CUST-107,Tariq Chaudhry,Rawalpindi,Wholesale,2025-05-22,2026-01-01 02:00:00
+CUST-108,Shahid Qureshi,Faisalabad,Retail,2024-12-09,2026-01-01 02:00:00
+CUST-109,Bilal Qureshi,Lahore,WHOLESALE,2023-04-18,2026-01-01 02:00:00
+CUST-110,Rabia Khan,Faisalabad,Retail,2024-01-18,2026-01-01 02:00:00
+CUST-111,Maryam Khan,Peshawar,Retail,2023-08-25,2026-01-01 02:00:00
+CUST-112,Omar Butt,Peshawar,Retail,2025-05-01,2026-01-01 02:00:00
+CUST-113,Iqra Anwar,Rawalpindi,Retail,2023-05-19,2026-01-01 02:00:00
+CUST-114,Imran Chaudhry,Faisalabad,Retail,2024-09-07,2026-01-01 02:00:00
+CUST-115,Hassan Butt,rawalpindi,Retail,2023-02-23,2026-01-01 02:00:00
+CUST-116,Imran Anwar,Lahore,retail,2025-03-13,2026-01-01 02:00:00
+CUST-117,Usman Khan,Multan,Retail,2024-12-31,2026-01-01 02:00:00
+CUST-118,Hamza Nawaz,Islamabad,Wholesale,2023-02-24,2026-01-01 02:00:00
+CUST-119,Imran Anwar,  Multan ,Retail,2023-10-31,2026-01-01 02:00:00
+CUST-120,Zainab Raza,Islamabad,Retail,2024-12-13,2026-01-01 02:00:00
+CUST-121,Hamza Nawaz,Faisalabad,Wholesale,2023-01-11,2026-01-01 02:00:00
+CUST-122,Tariq Ahmed,Quetta,Retail,2023-12-25,2026-01-01 02:00:00
+CUST-123,Mahnoor Chaudhry,Quetta,Retail,2023-12-25,2026-01-01 02:00:00
+CUST-124,Noor Khan,Gujranwala,Retail,2023-12-25,2026-01-01 02:00:00
+CUST-125,Hamza Ahmed,Sialkot,Retail,2025-04-02,2026-01-01 02:00:00
+CUST-126,Hira Aslam,Peshawar,Wholesale,2023-07-24,2026-01-01 02:00:00
+CUST-127,Maryam Ahmed,Karachi,Wholesale,2023-08-17,2026-01-01 02:00:00
+CUST-128,Ayesha Nawaz,  Quetta ,Retail,2023-07-06,2026-01-01 02:00:00
+CUST-129,Tariq Butt,Lahore,Retail,2024-08-16,2026-01-01 02:00:00
+CUST-130,Sana Khan,Sialkot,Wholesale,2024-02-04,2026-01-01 02:00:00
+CUST-131,Hamza Farooq,Quetta,Wholesale,2025-03-23,2026-01-01 02:00:00
+CUST-132,Ali Raza,Multan,Wholesale,2023-06-15,2026-01-01 02:00:00
+CUST-133,Fatima Nawaz,quetta,Retail,2025-05-30,2026-01-01 02:00:00
+CUST-134,Hamza Malik,Rawalpindi,Retail,2025-04-25,2026-01-01 02:00:00
+CUST-135,Iqra Malik,sialkot,wholesale,2024-12-21,2026-01-01 02:00:00
+CUST-136,Hira Anwar,Lahore,Retail,2024-03-28,2026-01-01 02:00:00
+CUST-137,Bilal Saleem,Gujranwala,Retail,2024-11-21,2026-01-01 02:00:00
+CUST-138,Fatima Ahmed,Lahore,Retail,2024-09-13,2026-01-01 02:00:00
+CUST-139,Hassan Ahmed,peshawar,Retail,2025-06-15,2026-01-01 02:00:00
+CUST-140,Hira Butt,Sialkot,Retail,2023-01-08,2026-01-01 02:00:00
+CUST-141,Zainab Farooq,Islamabad,Retail,2024-03-06,2026-01-01 02:00:00
+CUST-142,Noor Khan,Gujranwala,Wholesale,2023-01-07,2026-01-01 02:00:00
+CUST-143,Hamza Sheikh,Rawalpindi,  Wholesale ,2024-12-31,2026-01-01 02:00:00
+CUST-144,Usman Nawaz,multan,Wholesale,2024-07-19,2026-01-01 02:00:00
+CUST-145,Omar Saleem,Quetta,Wholesale,2023-05-30,2026-01-01 02:00:00
+CUST-146,Bilal Akhtar,Rawalpindi,Retail,2024-01-11,2026-01-01 02:00:00
+CUST-147,Shahid Khan,MULTAN,Retail,2023-10-15,2026-01-01 02:00:00
+CUST-148,Tariq Raza,Faisalabad,Retail,2024-03-30,2026-01-01 02:00:00
+CUST-149,Ali Sheikh,Rawalpindi,Retail,2025-01-06,2026-01-01 02:00:00
+CUST-150,Rabia Ahmed,Rawalpindi,WHOLESALE,2024-05-20,2026-01-01 02:00:00
+CUST-151,Rabia Sheikh,Lahore,Retail,2024-12-24,2026-01-01 02:00:00
+CUST-152,Ahmed Raza,Islamabad,Retail,2025-06-08,2026-01-01 02:00:00
+CUST-153,Hamza Akhtar,Islamabad,Retail,2023-12-05,2026-01-01 02:00:00
+CUST-154,Iqra Malik,Gujranwala,Retail,2024-06-06,2026-01-01 02:00:00
+CUST-155,Usman Farooq,Gujranwala,Wholesale,2023-01-24,2026-01-01 02:00:00
+CUST-156,Bilal Ahmed,Multan,Retail,2023-09-21,2026-01-01 02:00:00
+CUST-157,Usman Raza,Peshawar,Retail,2024-01-17,2026-01-01 02:00:00
+CUST-158,Omar Butt,multan,Wholesale,2024-03-15,2026-01-01 02:00:00
+CUST-159,Ali Raza,Lahore,retail,2025-02-10,2026-01-01 02:00:00
+CUST-160,Noor Chaudhry,Islamabad,Retail,2024-09-19,2026-01-01 02:00:00
+CUST-161,Noor Aslam,Multan,Retail,2025-03-27,2026-01-01 02:00:00
+CUST-162,Fatima Nawaz,Lahore,Retail,2024-03-28,2026-01-01 02:00:00
+CUST-163,Tariq Raza,Rawalpindi,RETAIL,2023-07-24,2026-01-01 02:00:00
+CUST-164,Imran Aslam,  Multan ,Retail,2024-12-20,2026-01-01 02:00:00
+CUST-165,Ali Raza,Islamabad,retail,2024-03-17,2026-01-01 02:00:00
+CUST-166,Usman Farooq,LAHORE,Wholesale,2023-05-14,2026-01-01 02:00:00
+CUST-167,Rabia Khan,Faisalabad,retail,2024-01-14,2026-01-01 02:00:00
+CUST-168,Imran Khan,Faisalabad,Retail,2024-08-04,2026-01-01 02:00:00
+CUST-169,Hira Raza,Peshawar,Wholesale,2023-02-28,2026-01-01 02:00:00
+CUST-170,Noor Qureshi,Multan,  Wholesale ,2023-07-13,2026-01-01 02:00:00
+CUST-171,Shahid Anwar,Peshawar,  Wholesale ,2024-12-09,2026-01-01 02:00:00
+CUST-172,Noor Farooq,Rawalpindi,Retail,2023-05-27,2026-01-01 02:00:00
+CUST-173,Imran Ahmed,Gujranwala,Retail,2023-03-26,2026-01-01 02:00:00
+CUST-174,Hira Anwar,faisalabad,Retail,2024-12-24,2026-01-01 02:00:00
+CUST-175,Hamza Qureshi,Faisalabad,Retail,2024-03-09,2026-01-01 02:00:00
+CUST-176,Imran Farooq,faisalabad,Retail,2024-06-29,2026-01-01 02:00:00
+CUST-177,Hira Qureshi,  Sialkot ,Retail,2023-11-30,2026-01-01 02:00:00
+CUST-178,Rabia Khan,GUJRANWALA,Retail,2024-03-27,2026-01-01 02:00:00
+CUST-179,Rabia Nawaz,Faisalabad,Wholesale,2025-01-05,2026-01-01 02:00:00
+CUST-180,Mahnoor Sheikh,Karachi,Wholesale,2023-03-26,2026-01-01 02:00:00
+CUST-181,Usman Qureshi,Lahore,Retail,2023-03-19,2026-01-01 02:00:00
+CUST-182,Shahid Anwar,  Lahore ,Retail,2023-06-24,2026-01-01 02:00:00
+CUST-183,Omar Iqbal,Quetta,Retail,2024-12-17,2026-01-01 02:00:00
+CUST-184,Imran Khan,Multan,Retail,2023-03-07,2026-01-01 02:00:00
+CUST-185,Ayesha Hussain,islamabad,Retail,2024-03-27,2026-01-01 02:00:00
+CUST-186,Sana Nawaz,Faisalabad,Retail,2024-10-25,2026-01-01 02:00:00
+CUST-187,Usman Raza,  Gujranwala ,Retail,2024-11-07,2026-01-01 02:00:00
+CUST-188,Maryam Khan,Multan,  Retail ,2024-03-10,2026-01-01 02:00:00
+CUST-189,Noor Farooq,SIALKOT,Retail,2023-09-29,2026-01-01 02:00:00
+CUST-190,Shahid Iqbal,Gujranwala,Retail,2025-01-17,2026-01-01 02:00:00
+CUST-191,Usman Akhtar,Rawalpindi,Wholesale,2024-01-23,2026-01-01 02:00:00
+CUST-192,Imran Akhtar,Islamabad,Retail,2024-09-28,2026-01-01 02:00:00
+CUST-193,Iqra Nawaz,Gujranwala,Retail,2023-03-16,2026-01-01 02:00:00
+CUST-194,Rabia Butt,Rawalpindi,Wholesale,2023-05-26,2026-01-01 02:00:00
+CUST-195,Iqra Chaudhry,Multan,Wholesale,2024-10-24,2026-01-01 02:00:00
+CUST-196,Omar Malik,Faisalabad,Retail,2024-12-23,2026-01-01 02:00:00
+CUST-197,Fatima Chaudhry,Islamabad,Wholesale,2023-04-30,2026-01-01 02:00:00
+CUST-198,Usman Butt,multan,Retail,2024-07-25,2026-01-01 02:00:00
+CUST-199,Noor Khan,Quetta,Wholesale,2024-12-02,2026-01-01 02:00:00
+CUST-200,Ali Chaudhry,Peshawar,Retail,2025-02-02,2026-01-01 02:00:00
+CUST-201,Hassan Saleem,  Lahore ,Wholesale,2025-04-24,2026-01-01 02:00:00
+CUST-202,Zainab Khan,SIALKOT,RETAIL,2024-12-30,2026-01-01 02:00:00
+CUST-203,Fatima Aslam,Karachi,Retail,2024-06-18,2026-01-01 02:00:00
+CUST-204,Fatima Iqbal,Faisalabad,Retail,2024-09-22,2026-01-01 02:00:00
+CUST-205,Maryam Chaudhry,Karachi,Retail,2023-03-02,2026-01-01 02:00:00
+CUST-206,Omar Farooq,Gujranwala,Wholesale,2024-08-22,2026-01-01 02:00:00
+CUST-207,Maryam Butt,Multan,  Retail ,2024-05-24,2026-01-01 02:00:00
+CUST-208,Ali Chaudhry,Rawalpindi,Retail,2023-08-16,2026-01-01 02:00:00
+CUST-209,Hira Butt,Sialkot,Wholesale,2025-06-06,2026-01-01 02:00:00
+CUST-210,Omar Saleem,Sialkot,wholesale,2025-06-06,2026-01-01 02:00:00
+CUST-211,Shahid Khan,Sialkot,RETAIL,2024-04-16,2026-01-01 02:00:00
+CUST-212,Hira Khan,Karachi,Wholesale,2025-01-04,2026-01-01 02:00:00
+CUST-213,Rabia Akhtar,Islamabad,  Retail ,2025-03-31,2026-01-01 02:00:00
+CUST-214,Sana Butt,Peshawar,Wholesale,2024-04-01,2026-01-01 02:00:00
+CUST-215,Ahmed Akhtar,Karachi,WHOLESALE,2023-06-08,2026-01-01 02:00:00
+CUST-216,Ayesha Chaudhry,Lahore,  Retail ,2023-01-09,2026-01-01 02:00:00
+CUST-217,Ali Saleem,Faisalabad,Retail,2024-12-19,2026-01-01 02:00:00
+CUST-218,Hamza Butt,Gujranwala,wholesale,2024-07-13,2026-01-01 02:00:00
+CUST-219,Bilal Farooq,Lahore,Retail,2023-09-27,2026-01-01 02:00:00
+CUST-220,Ahmed Iqbal,Peshawar,Retail,2023-12-30,2026-01-01 02:00:00
+CUST-221,Imran Sheikh,Lahore,Retail,2024-05-11,2026-01-01 02:00:00
+CUST-222,Bilal Raza,Quetta,Wholesale,2024-05-27,2026-01-01 02:00:00
+CUST-223,Rabia Anwar,Peshawar,Retail,2024-06-30,2026-01-01 02:00:00
+CUST-224,Noor Qureshi,Multan,Retail,2023-07-29,2026-01-01 02:00:00
+CUST-225,Hira Aslam,  Sialkot ,Retail,2025-06-08,2026-01-01 02:00:00
+CUST-226,Shahid Farooq,Quetta,Wholesale,2024-06-01,2026-01-01 02:00:00
+CUST-227,Bilal Malik,Faisalabad,  Retail ,2023-03-16,2026-01-01 02:00:00
+CUST-228,Ayesha Akhtar,RAWALPINDI,Retail,2024-04-16,2026-01-01 02:00:00
+CUST-229,Sana Qureshi,SIALKOT,Retail,2023-09-10,2026-01-01 02:00:00
+CUST-230,Mahnoor Saleem,Faisalabad,Wholesale,2025-03-29,2026-01-01 02:00:00
+CUST-231,Hassan Anwar,Sialkot,Retail,2023-02-11,2026-01-01 02:00:00
+CUST-232,Bilal Khan,Gujranwala,Wholesale,2023-09-17,2026-01-01 02:00:00
+CUST-233,Ayesha Qureshi,Gujranwala,Retail,2024-08-05,2026-01-01 02:00:00
+CUST-234,Hamza Malik,FAISALABAD,Retail,2024-08-31,2026-01-01 02:00:00
+CUST-235,Hira Butt,Gujranwala,Retail,2025-02-26,2026-01-01 02:00:00
+CUST-236,Iqra Malik,Gujranwala,Wholesale,2023-08-17,2026-01-01 02:00:00
+CUST-237,Noor Farooq,Quetta,Retail,2024-07-23,2026-01-01 02:00:00
+CUST-238,Ahmed Butt,  Faisalabad ,Retail,2023-05-16,2026-01-01 02:00:00
+CUST-239,Iqra Sheikh,GUJRANWALA,Retail,2024-10-22,2026-01-01 02:00:00
+CUST-240,Hassan Hussain,  Lahore ,retail,2023-10-06,2026-01-01 02:00:00
+CUST-011,Iqra Sheikh,Peshawar,Retail,2024-09-07,2026-01-02 02:00:00
+CUST-012,Ayesha Saleem,Rawalpindi,Wholesale,2023-07-21,2026-01-02 02:00:00
+CUST-013,Sana Sheikh,faisalabad,Retail,2023-02-19,2026-01-02 02:00:00
+CUST-021,Shahid Qureshi,Islamabad,Wholesale,2025-01-04,2026-01-02 02:00:00
+CUST-022,Usman Chaudhry,Lahore,RETAIL,2025-02-01,2026-01-02 02:00:00
+CUST-023,Ayesha Akhtar,Karachi,Retail,2024-11-15,2026-01-02 02:00:00
